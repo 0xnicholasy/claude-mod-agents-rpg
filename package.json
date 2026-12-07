@@ -5,9 +5,10 @@
     "typecheck": "tsc -p tsconfig.json",
     "validate": "claude plugin validate .claude/skills/agents-office",
     "test": "claude plugin test .claude/skills/agents-office",
+    "lint:rules": "node scripts/check-rules.mjs",
     "install:user": "sh scripts/install-user.sh",
     "uninstall:user": "sh scripts/uninstall-user.sh",
-    "check": "npm run validate && npm run typecheck && npm run sprites:verify && npm run test",
+    "check": "npm run validate && npm run typecheck && npm run lint:rules && npm run sprites:verify && npm run test",
     "sprites": "node scripts/sprites/slice.mjs",
     "sprites:check": "node scripts/sprites/check-table.mjs",
     "sprites:verify": "npm run sprites:check && node scripts/sprites/write-table.mjs --check",
@@ -20,5 +21,23 @@
   },
   "dependencies": {
     "playwright": "^1.63.0"
+  },
+  "codeRules": {
+    "baseline": {
+      "any-unknown": {
+        ".claude/skills/agents-office/hooks/office.test.ts": 15,
+        ".claude/skills/agents-office/hooks/presence.test.ts": 2,
+        ".claude/skills/agents-office/hooks/presence.ts": 8,
+        ".claude/skills/agents-office/hooks/register.tsx": 6
+      },
+      "module-state": {
+        ".claude/skills/agents-office/hooks/loop.ts": 1,
+        ".claude/skills/agents-office/hooks/register.tsx": 11
+      }
+    },
+    "vendorSha256": {
+      "vendor/claude-code/claude-code.d.ts": "74d5697cbb884c35e93fc52ed3f1e4049253fde988bfb1849e8c6ac949587381",
+      "vendor/todo-list/index.d.ts": "838efdf0a9ddd3b879dc2fc97ec242a18a530a64b03c3ec0edfe772b3f344183"
+    }
   }
 }
